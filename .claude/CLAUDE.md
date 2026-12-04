@@ -81,6 +81,7 @@
 - 없다면 관련 테스트를 새로 작성한다.
 - 검증은 수정한 내용과 직접 관련된 테스트만 실행한다. (`./gradlew test --tests "FullyQualifiedClassName"`)
 - 전체 테스트(`./gradlew test`)나 관련 없는 테스트코드는 실행하지 않는다.
+- frontend는 `cd frontend && npx tsc -b && npm run lint`로 검증한다.
 
 ---
 
@@ -140,6 +141,54 @@
 
 ---
 
+## 프로젝트 가이드
+
+서비스 구성, 인프라, 모듈 구조 등 설명은 아래 참고 문서를 본다. 이 섹션에는 코드 작성과 점검의 기준이 되는 규칙만 둔다.
+
+### Key Conventions
+1. **Unified Response Format**: All controllers return `ResponseDto` with snake_case JSON fields
+2. **API Path Constants**: Use `ApiPathConst.USER_API_PREFIX` or `ApiPathConst.CHAT_API_PREFIX` in `@RequestMapping`
+3. **Exception Handling**: Business exceptions wrapped in `CustomException`, handled by `@RestControllerAdvice`
+4. **DTO Rules**: Request/Response DTOs use `class` (not `record`), `@JsonNaming(SnakeCaseStrategy.class)`, `@Schema`, Bean Validation annotations
+5. **Lombok**: `@Getter`, `@Builder`, `@RequiredArgsConstructor` (NO `@Setter`)
+6. **Kafka Event Publishing**: User server publishes events; Chat server subscribes (see `ChatKafkaConsumer`, `UserInfoCacheService`)
+7. **Transaction Management**: Domain-specific `@Transactional` with explicit transaction managers
+8. **Kafka Event Changes**: Producer and consumer event fields must stay in sync
+9. **Flyway Migrations**: Never modify an existing migration file; always add a new one
+10. **No HTTP between services**: User and Chat servers communicate only via Kafka events
+
+### Testing
+- **JUnit 5 + Mockito + AssertJ**
+- Given-When-Then pattern
+- Test method names can use Korean with `@DisplayName`
+- Integration tests: `@SpringBootTest` + TestContainers (recommended)
+
+### Common Development Scenarios
+
+#### Adding a new Kafka event
+1. Define topic constant in `application.yaml` under `chat.kafka.topics`
+2. User server: Create producer in service layer, publish event
+3. Chat server: Add `@KafkaListener` method in appropriate service
+4. Update Kafka config beans if new serializers needed
+
+#### Adding a new REST endpoint
+1. Define path constant in `ApiPathConst`
+2. Create DTO with `@JsonNaming(SnakeCaseStrategy.class)`, `@Schema`, validation
+3. Implement controller method with `@Operation`, `@ApiResponses`
+4. Return `ResponseDto` wrapping the response
+5. Service layer implements business logic
+6. Repository layer for data access
+
+#### Database schema changes
+- **User Server**: Create new Flyway migration `V{version}__{description}.sql` in `user-server/src/main/resources/db/migration/`
+- **Chat Server**: Create Mongock change log class in `chat.migration` package
+
+### Security Notes
+- CORS configured for specific origins (update `CorsConfig` classes)
+- Cookie domain must match deployment environment
+
+---
+
 ## 참고 문서
 
 - [아키텍처 개요](docs/architecture-overview.md) - 전체 서비스 구성, 서버 간 통신(Kafka/Feign), 다중 인스턴스 구조
@@ -147,3 +196,5 @@
 - [user-server 모듈 구조](docs/user-server.md) - 도메인 모델, 예외 처리, 로깅, Kafka 이벤트 발행 패턴
 - [chat-server 모듈 구조](docs/chat-server.md) - WebSocket+Redis+Kafka 3단 메시지 처리 구조, MongoDB 도메인, Mongock 마이그레이션
 - [인프라 및 배포 구조](docs/infra-deployment.md) - docker-compose 로컬/운영 환경 차이, nginx 로드밸런싱, 모니터링 스택
+- [WebSocket 실시간 통신](docs/websocket.md) - STOMP 구조, Redis Pub/Sub 통합, 구독 최적화, 읽음 처리, 재연결 동기화
+- [자체 점검 훅](docs/self-review-hook.md) - 코드 수정 후 Stop 훅으로 작업 원칙 자체 점검 강제, 세션별 수정 파일 추적

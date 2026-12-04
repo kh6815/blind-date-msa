@@ -50,3 +50,6 @@ out/
 ##monitoring
 /monitoring/*/data
 /monitoring/*/setting
+
+### claude review state ###
+.claude/.review-state/
