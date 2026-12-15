@@ -1,0 +1,28 @@
+[versions]
+minio = "8.5.11"
+mapstruct = "1.6.3"
+springdoc = "2.7.0"
+logstash-encoder = "7.4"
+gson = "2.8.6"
+jjwt = "0.11.5"
+querydsl = "5.0.0"
+p6spy = "1.8.1"
+mongock = "5.5.0"
+spring-cloud = "2024.0.0"
+
+[libraries]
+minio = { module = "io.minio:minio", version.ref = "minio" }
+mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
+mapstruct-processor = { module = "org.mapstruct:mapstruct-processor", version.ref = "mapstruct" }
+springdoc-webmvc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+logstash-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash-encoder" }
+gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
+jjwt-api = { module = "io.jsonwebtoken:jjwt-api", version.ref = "jjwt" }
+jjwt-impl = { module = "io.jsonwebtoken:jjwt-impl", version.ref = "jjwt" }
+jjwt-jackson = { module = "io.jsonwebtoken:jjwt-jackson", version.ref = "jjwt" }
+querydsl-jpa = { module = "com.querydsl:querydsl-jpa", version.ref = "querydsl" }
+querydsl-apt = { module = "com.querydsl:querydsl-apt", version.ref = "querydsl" }
+p6spy-starter = { module = "com.github.gavlyukovskiy:p6spy-spring-boot-starter", version.ref = "p6spy" }
+mongock-springboot = { module = "io.mongock:mongock-springboot", version.ref = "mongock" }
+mongock-mongodb-driver = { module = "io.mongock:mongodb-springdata-v4-driver", version.ref = "mongock" }
+spring-cloud-dependencies = { module = "org.springframework.cloud:spring-cloud-dependencies", version.ref = "spring-cloud" }

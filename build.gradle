@@ -21,6 +21,40 @@ subprojects {
 	apply plugin: 'jacoco'
 	apply plugin: 'com.diffplug.spotless'
 
+	dependencies {
+		implementation 'org.springframework.boot:spring-boot-starter-aop'
+		implementation 'org.springframework.boot:spring-boot-starter-web'
+		implementation 'org.springframework.boot:spring-boot-starter-security'
+		implementation 'org.springframework.boot:spring-boot-starter-validation'
+		implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+		implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+		implementation 'org.springframework.kafka:spring-kafka'
+
+		implementation rootProject.libs.minio
+
+		// Logstash 로그
+		implementation rootProject.libs.logstash.encoder
+
+		// AOP 로그 수집에서 JSON 형태 Map 정렬을 위함
+		implementation rootProject.libs.gson
+
+		// 모니터링
+		implementation 'org.springframework.boot:spring-boot-starter-actuator'
+		implementation 'io.micrometer:micrometer-registry-prometheus'
+
+		compileOnly 'org.projectlombok:lombok'
+		annotationProcessor 'org.projectlombok:lombok'
+
+		implementation rootProject.libs.mapstruct
+		annotationProcessor rootProject.libs.mapstruct.processor
+
+		implementation rootProject.libs.springdoc.webmvc.ui
+
+		testImplementation 'org.springframework.boot:spring-boot-starter-test'
+		testImplementation 'org.mockito:mockito-core'
+		testImplementation 'org.assertj:assertj-core'
+	}
+
 	java {
 		toolchain {
 			languageVersion = JavaLanguageVersion.of(17)
