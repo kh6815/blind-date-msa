@@ -82,6 +82,9 @@
 - 검증은 수정한 내용과 직접 관련된 테스트만 실행한다. (`./gradlew test --tests "FullyQualifiedClassName"`)
 - 전체 테스트(`./gradlew test`)나 관련 없는 테스트코드는 실행하지 않는다.
 - frontend는 `cd frontend && npx tsc -b && npm run lint`로 검증한다.
+- 로직을 수정/추가했다면 해당 모듈에 `./gradlew :{module}:test --tests "..." spotlessCheck`를 실행한다. (Spotless는 `origin/main` 대비 변경된 파일만 검사, 포맷 수정은 `./gradlew spotlessApply`)
+- 코드 품질은 SonarQube로 점검한다. `docker compose up -d sonarqube` 후 `./gradlew test sonar`(`SONAR_TOKEN`, 필요 시 `SONAR_HOST_URL` 환경변수)를 실행하고, 수정한 로직과 기존 로직의 커버리지(JaCoCo 리포트 기반), 신규 이슈를 확인한다.
+- 지원하지 않는 언어/프레임워크(frontend 등)에는 Sonar/Spotless를 적용하지 않는다.
 
 ---
 
@@ -135,6 +138,7 @@
 
 - 요청 범위 내에서만 수정했는가
 - 테스트를 수행하고 결과를 확인했는가
+- spotlessCheck와 SonarQube 점검(커버리지, 신규 이슈)을 수행했는가
 - project.md 갱신 여부를 확인했는가
 - 기존 문서 업데이트 가능성을 먼저 검토했는가
 - 필요한 경우 docs 문서를 작성했는가
