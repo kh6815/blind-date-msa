@@ -197,4 +197,3 @@
 - [chat-server 모듈 구조](docs/chat-server.md) - WebSocket+Redis+Kafka 3단 메시지 처리 구조, MongoDB 도메인, Mongock 마이그레이션
 - [인프라 및 배포 구조](docs/infra-deployment.md) - docker-compose 로컬/운영 환경 차이, nginx 로드밸런싱, 모니터링 스택
 - [WebSocket 실시간 통신](docs/websocket.md) - STOMP 구조, Redis Pub/Sub 통합, 구독 최적화, 읽음 처리, 재연결 동기화
-- [자체 점검 훅](docs/self-review-hook.md) - 코드 수정 후 Stop 훅으로 작업 원칙 자체 점검 강제, 세션별 수정 파일 추적
