@@ -268,35 +268,28 @@ services:
   #      - app-net
 
   # ── Kafka Single Broker ──────────────────────────────────────────────────
-  zookeeper:
-    image: confluentinc/cp-zookeeper:7.6.1
-    container_name: zookeeper
-    restart: unless-stopped
-    logging: *default-logging
-    environment:
-      ZOOKEEPER_CLIENT_PORT: 2181
-      ZOOKEEPER_TICK_TIME: 2000
-    networks:
-      - app-net
-
   kafka:
-    image: confluentinc/cp-kafka:7.6.1
+    image: apache/kafka:4.4.0
     container_name: kafka
     restart: unless-stopped
     logging: *default-logging
-    depends_on:
-      - zookeeper
     ports:
       - "${KAFKA_PORT_BIND}:${KAFKA_PORT}"
     volumes:
-      - kafka-data:/var/lib/kafka/data
+      - kafka-kraft-data:/var/lib/kafka/data
     networks:
       - app-net
     environment:
-      KAFKA_BROKER_ID: 1
-      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
-      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      CLUSTER_ID: tNa5Ig21Qe2HvtxiUsTnsg
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
       # 개인 프로젝트용 - 단일 브로커 설정
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_DEFAULT_REPLICATION_FACTOR: 1
@@ -323,7 +316,7 @@ services:
       # 메모리 최적화
       KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"                  # JVM 힙 메모리 제한
     healthcheck:
-      test: ["CMD-SHELL", "kafka-broker-api-versions --bootstrap-server localhost:9092"]
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -723,7 +716,7 @@ volumes:
   #  redis-node-4-data:
   #  redis-node-5-data:
   #  redis-node-6-data:
-  kafka-data:
+  kafka-kraft-data:
   minio-data:
   letsencrypt-data:
   certbot-webroot:

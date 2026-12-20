@@ -14,7 +14,7 @@ docker-compose, nginx, 모니터링 스택 설정이 로컬/운영 환경에서 
 
 ### 로컬/기본 환경 (`docker-compose.yml`)
 
-- 저장소: `mysql-user`, `mongo-chat`, `minio`. 캐시/메시징: `redis`(단일), `zookeeper`+`kafka`(단일 브로커).
+- 저장소: `mysql-user`, `mongo-chat`, `minio`. 캐시/메시징: `redis`(단일), `kafka`(단일 노드, KRaft 모드 — ZooKeeper 없음).
 - 애플리케이션: **user-server-1/2, chat-server-1/2 — 각 서비스 2개 인스턴스**가 명시적으로 정의되어 있다(`logs/user-server-1,2`, `logs/chat-server-1,2` 디렉토리와 1:1 대응). 각 컨테이너는 자체 Dockerfile에서 직접 빌드(`build.context`).
 - nginx는 `app-net` 네트워크에서 `user.blind-date.com`, `chat.blind-date.com`, `minio.blind-date.com` 별칭으로 연결.
 - 모니터링(prometheus/alloy/loki/grafana)도 같은 compose 파일에 포함.

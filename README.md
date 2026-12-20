@@ -373,8 +373,7 @@ blind-date/
 
 | 서비스 | 설명 |
 |--------|------|
-| **zookeeper** | `confluentinc/cp-zookeeper:7.6.1`. 클라이언트 포트 2181 |
-| **kafka** | `confluentinc/cp-kafka:7.6.1`. 포트 9092. Health Check 10초 간격. 볼륨 `kafka-data` |
+| **kafka** | `apache/kafka:4.4.0` (KRaft 모드, ZooKeeper 없음). 포트 9092(컨트롤러 9093은 내부용). Health Check 10초 간격. 볼륨 `kafka-kraft-data` |
 
 애플리케이션은 `SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:9092`로 연결하며, User/Chat 서버는 Kafka healthy 후 기동합니다.
 
